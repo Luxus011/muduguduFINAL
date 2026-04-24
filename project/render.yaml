@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: muduguduconnect
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3000
+      # Set these in the Render dashboard:
+      # DATABASE_URL  → your MySQL connection string (e.g. from PlanetScale or Railway)
+      # JWT_SECRET    → a strong random string
+      # EMAIL_HOST, EMAIL_PORT, EMAIL_USER, EMAIL_PASS, EMAIL_FROM
